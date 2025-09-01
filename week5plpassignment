@@ -1,0 +1,63 @@
+# Base class
+class Smartphone:
+    def __init__(self, brand, model, storage, battery):
+        self.brand = brand
+        self.model = model
+        self.storage = storage
+        self.battery = battery
+    
+    def make_call(self, number):
+        print(f"{self.brand} {self.model} is calling {number} 📞")
+
+    def charge(self, amount):
+        self.battery += amount
+        print(f"Charging... Battery now at {self.battery}%")
+
+    def info(self):
+        print(f"📱 {self.brand} {self.model} | Storage: {self.storage}GB | Battery: {self.battery}%")
+
+# Child class (inheritance)
+class GamingPhone(Smartphone):
+    def __init__(self, brand, model, storage, battery, gpu):
+        super().__init__(brand, model, storage, battery)
+        self.gpu = gpu
+    
+    def play_game(self, game):
+        if self.battery > 10:
+            print(f"🎮 Playing {game} on {self.brand} {self.model} with {self.gpu} GPU!")
+            self.battery -= 10
+        else:
+            print("Battery too low to play!")
+
+# Example usage
+phone1 = Smartphone("Samsung", "Galaxy S25", 256, 80)
+phone1.info()
+phone1.make_call("0712345678")
+phone1.charge(15)
+
+gaming_phone = GamingPhone("Asus", "ROG 9", 512, 60, "Adreno X3")
+gaming_phone.info()
+gaming_phone.play_game("Call of Duty")
+
+
+class Vehicle:
+    def move(self):
+        pass  # abstract behavior
+
+class Car(Vehicle):
+    def move(self):
+        print("🚗 Driving on the road")
+
+class Plane(Vehicle):
+    def move(self):
+        print("✈️ Flying in the sky")
+
+class Boat(Vehicle):
+    def move(self):
+        print("⛵ Sailing on water")
+
+# Polymorphism in action
+vehicles = [Car(), Plane(), Boat()]
+
+for v in vehicles:
+    v.move()
